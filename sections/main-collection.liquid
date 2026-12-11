@@ -22,6 +22,7 @@
 
 {% comment %} We always render this full-width, as the child blocks have width: page/full settings {% endcomment %}
 <div class="section-background color-{{ section.settings.color_scheme }}"></div>
+{{ 'promo-tile.css' | asset_url | stylesheet_tag }}
 <results-list
   class="section product-grid-container color-{{ section.settings.color_scheme }}"
   style="--padding-block-start: {{ section.settings.padding-block-start }}px; --padding-block-end: {{ section.settings.padding-block-end }}px;"
@@ -42,6 +43,8 @@
     {% paginate collection.products by 24 %}
       {% capture children %}
         {% for product in collection.products %}
+          {% # Promo tiles (Theme settings > Collection promo tiles) %}
+          {% render 'promo-tiles', collection: collection, page: paginate.current_page, slot: forloop.index %}
           <li
             id="{{ section.id }}-{{ product.id }}"
             class="product-grid__item product-grid__item--{{ forloop.index0 }}"

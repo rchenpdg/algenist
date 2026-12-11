@@ -1,0 +1,243 @@
+{%- doc -%}
+  Renders the collection promo tiles configured in Theme settings > Collection promo tiles.
+  Called from the main-collection product grid. Only renders on the first page of results.
+  Tiles 2 and 3 copy Promo tile 1 for any group they leave empty: images, text (eyebrow, heading, subheading, button) + link, and each color.
+
+  @param {object} collection - The current collection
+  @param {number} page - Current pagination page
+  @param {number} slot - 1-based grid slot about to be rendered. A tile whose position is past the last product is not shown.
+{%- enddoc -%}
+
+{%- if page == 1 -%}
+  {%- for n in (1..3) -%}
+    {%- liquid
+      assign prefix = 'promo_tile_' | append: n | append: '_'
+
+      assign key = prefix | append: 'enable'
+      unless settings[key]
+        continue
+      endunless
+
+      assign key = prefix | append: 'position'
+      assign position = settings[key] | plus: 0
+      if position != slot
+        continue
+      endif
+
+      assign key = prefix | append: 'display_mode'
+      assign mode = settings[key]
+      if mode == 'exclude'
+        assign key = prefix | append: 'exclude_collections'
+        assign handles = settings[key] | map: 'handle'
+        if handles contains collection.handle
+          continue
+        endif
+      elsif mode == 'include'
+        assign key = prefix | append: 'include_collections'
+        assign handles = settings[key] | map: 'handle'
+        unless handles contains collection.handle
+          continue
+        endunless
+      endif
+
+      # This tile's own values
+      assign key = prefix | append: 'image_desktop'
+      assign image_desktop = settings[key]
+      assign key = prefix | append: 'image_mobile'
+      assign image_mobile = settings[key]
+      assign key = prefix | append: 'link'
+      assign link = settings[key]
+      assign key = prefix | append: 'heading'
+      assign heading = settings[key]
+      assign key = prefix | append: 'subheading'
+      assign subheading = settings[key]
+      assign key = prefix | append: 'button_label'
+      assign button_label = settings[key]
+      assign key = prefix | append: 'eyebrow'
+      assign eyebrow = settings[key]
+      assign key = prefix | append: 'eyebrow_color'
+      assign eyebrow_color = settings[key]
+      assign key = prefix | append: 'eyebrow_size'
+      assign eyebrow_size = settings[key]
+      assign key = prefix | append: 'mobile_eyebrow_size'
+      assign mobile_eyebrow_size = settings[key]
+      assign key = prefix | append: 'desktop_span'
+      assign desktop_span = settings[key]
+      assign key = prefix | append: 'mobile_layout'
+      assign mobile_layout = settings[key]
+      assign key = prefix | append: 'content_position'
+      assign content_position = settings[key]
+      assign key = prefix | append: 'overlay_opacity'
+      assign overlay_opacity = settings[key]
+      assign key = prefix | append: 'text_color'
+      assign text_color = settings[key]
+      assign key = prefix | append: 'button_text_color'
+      assign cta_text = settings[key]
+      assign key = prefix | append: 'button_bg_color'
+      assign cta_bg = settings[key]
+      assign key = prefix | append: 'button_hover_text_color'
+      assign cta_hover_text = settings[key]
+      assign key = prefix | append: 'button_hover_bg_color'
+      assign cta_hover_bg = settings[key]
+
+      # Tiles 2 and 3: copy Promo tile 1 for anything left empty
+      if n > 1
+        assign inherit_images = false
+        assign inherit_copy = false
+
+        if image_desktop == blank and image_mobile == blank
+          assign inherit_images = true
+          assign image_desktop = settings.promo_tile_1_image_desktop
+          assign image_mobile = settings.promo_tile_1_image_mobile
+        endif
+
+        if eyebrow == blank and heading == blank and subheading == blank and button_label == blank
+          assign inherit_copy = true
+          assign eyebrow = settings.promo_tile_1_eyebrow
+          assign eyebrow_size = settings.promo_tile_1_eyebrow_size
+          assign mobile_eyebrow_size = settings.promo_tile_1_mobile_eyebrow_size
+          assign heading = settings.promo_tile_1_heading
+          assign subheading = settings.promo_tile_1_subheading
+          assign button_label = settings.promo_tile_1_button_label
+          if link == blank
+            assign link = settings.promo_tile_1_link
+          endif
+        endif
+
+        if inherit_images and inherit_copy
+          assign desktop_span = settings.promo_tile_1_desktop_span
+          assign mobile_layout = settings.promo_tile_1_mobile_layout
+          assign content_position = settings.promo_tile_1_content_position
+          assign overlay_opacity = settings.promo_tile_1_overlay_opacity
+        endif
+
+        if text_color == blank
+          assign text_color = settings.promo_tile_1_text_color
+        endif
+        if eyebrow_color == blank
+          assign eyebrow_color = settings.promo_tile_1_eyebrow_color
+        endif
+        if cta_text == blank
+          assign cta_text = settings.promo_tile_1_button_text_color
+        endif
+        if cta_bg == blank
+          assign cta_bg = settings.promo_tile_1_button_bg_color
+        endif
+        if cta_hover_text == blank
+          assign cta_hover_text = settings.promo_tile_1_button_hover_text_color
+        endif
+        if cta_hover_bg == blank
+          assign cta_hover_bg = settings.promo_tile_1_button_hover_bg_color
+        endif
+      endif
+
+      assign image_mobile = image_mobile | default: image_desktop
+      assign desktop_span = desktop_span | default: '1'
+      assign mobile_layout = mobile_layout | default: 'full'
+      assign content_position = content_position | default: 'bottom'
+      assign text_color = text_color | default: '#FFFFFF'
+      assign eyebrow_color = eyebrow_color | default: text_color
+      assign eyebrow_size = eyebrow_size | default: 12
+      assign mobile_eyebrow_size = mobile_eyebrow_size | default: 12
+      assign overlay = overlay_opacity | default: 0 | divided_by: 100.0
+
+      if image_desktop == blank and heading == blank and eyebrow == blank and request.design_mode == false
+        continue
+      endif
+
+      assign alt = image_desktop.alt | default: heading | escape
+
+      if desktop_span == '2'
+        assign desktop_sizes = '66vw'
+      else
+        assign desktop_sizes = '33vw'
+      endif
+      if mobile_layout == 'full'
+        assign mobile_sizes = '100vw'
+      else
+        assign mobile_sizes = '50vw'
+      endif
+      assign sizes = '(min-width: 750px) ' | append: desktop_sizes | append: ', ' | append: mobile_sizes
+
+      if position <= 4
+        assign loading = 'eager'
+      else
+        assign loading = 'lazy'
+      endif
+
+      capture tile_style
+        echo '--promo-tile-text: ' | append: text_color | append: '; --promo-tile-eyebrow: ' | append: eyebrow_color | append: '; --promo-tile-eyebrow-size: ' | append: eyebrow_size | append: 'px; --promo-tile-eyebrow-size-mobile: ' | append: mobile_eyebrow_size | append: 'px; --promo-tile-overlay: ' | append: overlay | append: ';'
+        if cta_text != blank
+          echo ' --promo-cta-text: ' | append: cta_text | append: ';'
+        endif
+        if cta_bg != blank
+          echo ' --promo-cta-bg: ' | append: cta_bg | append: ';'
+        endif
+        if cta_hover_text != blank
+          echo ' --promo-cta-hover-text: ' | append: cta_hover_text | append: ';'
+        endif
+        if cta_hover_bg != blank
+          echo ' --promo-cta-hover-bg: ' | append: cta_hover_bg | append: ';'
+        endif
+      endcapture
+    -%}
+
+    <li
+      class="product-grid__item promo-tile promo-tile--span-{{ desktop_span }} promo-tile--mobile-{{ mobile_layout }}"
+      data-promo-tile="{{ n }}"
+      style="{{ tile_style | strip }}"
+    >
+      {%- if link != blank -%}
+        <a href="{{ link }}" class="promo-tile__inner"{% if eyebrow == blank and heading == blank and button_label == blank %} aria-label="{{ alt }}"{% endif %}>
+      {%- else -%}
+        <div class="promo-tile__inner">
+      {%- endif -%}
+
+      <div class="promo-tile__media">
+        {%- if image_desktop != blank -%}
+          <picture>
+            {%- if image_mobile != blank -%}
+              <source
+                media="(max-width: 749px)"
+                srcset="{{ image_mobile | image_url: width: 400 }} 400w, {{ image_mobile | image_url: width: 600 }} 600w, {{ image_mobile | image_url: width: 800 }} 800w, {{ image_mobile | image_url: width: 1080 }} 1080w"
+                sizes="{{ mobile_sizes }}"
+                width="{{ image_mobile.width }}"
+                height="{{ image_mobile.height }}"
+              >
+            {%- endif -%}
+            {{
+              image_desktop
+              | image_url: width: 1800
+              | image_tag: widths: '450, 600, 900, 1200, 1800', sizes: sizes, class: 'promo-tile__image', alt: alt, loading: loading
+            }}
+          </picture>
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'promo-tile__image promo-tile__placeholder' }}
+        {%- endif -%}
+      </div>
+
+      {%- if eyebrow != blank or heading != blank or subheading != blank or button_label != blank -%}
+        <div class="promo-tile__content promo-tile__content--{{ content_position }}">
+          {%- if eyebrow != blank -%}
+            <p class="promo-tile__eyebrow">{{ eyebrow }}</p>
+          {%- endif -%}
+          {%- if heading != blank -%}
+            <p class="promo-tile__heading h1">{{ heading }}</p>
+          {%- endif -%}
+          {%- if subheading != blank -%}
+            <p class="promo-tile__subheading">{{ subheading }}</p>
+          {%- endif -%}
+          {%- if button_label != blank -%}
+            <span class="promo-tile__button">{{ button_label }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if link != blank -%}
+        </a>
+      {%- else -%}
+        </div>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+{%- endif -%}

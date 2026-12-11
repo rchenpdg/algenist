@@ -2570,5 +2570,704 @@
         "default": 30
       }
     ]
+  },
+  {
+    "name": "Collection promo tiles",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Promo tiles appear inside the product grid on collection pages (first page of results only). Each tile can show on every collection, every collection except the ones you pick, or only the ones you pick. A tile that is switched on but left without images, text or colors copies Promo tile 1."
+      },
+      {
+        "type": "header",
+        "content": "Promo tile 1"
+      },
+      {
+        "type": "checkbox",
+        "id": "promo_tile_1_enable",
+        "label": "Show this promo tile",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_1_display_mode",
+        "label": "Show on",
+        "options": [
+          {
+            "value": "all",
+            "label": "All collections"
+          },
+          {
+            "value": "exclude",
+            "label": "All collections except…"
+          },
+          {
+            "value": "include",
+            "label": "Only selected collections"
+          }
+        ],
+        "default": "all",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "collection_list",
+        "id": "promo_tile_1_exclude_collections",
+        "label": "Collections to exclude",
+        "limit": 50,
+        "visible_if": "{{ settings.promo_tile_1_enable and settings.promo_tile_1_display_mode == 'exclude' }}"
+      },
+      {
+        "type": "collection_list",
+        "id": "promo_tile_1_include_collections",
+        "label": "Collections to show on",
+        "limit": 50,
+        "visible_if": "{{ settings.promo_tile_1_enable and settings.promo_tile_1_display_mode == 'include' }}"
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_1_position",
+        "label": "Position in grid",
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "default": 3,
+        "info": "Slot on the first page of results. 1 = before the first product. The tile is hidden on collections (or filtered results) with fewer products than this position.",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_1_desktop_span",
+        "label": "Desktop width",
+        "options": [
+          {
+            "value": "1",
+            "label": "1 column (same as a product card)"
+          },
+          {
+            "value": "2",
+            "label": "2 columns"
+          }
+        ],
+        "default": "1",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_1_mobile_layout",
+        "label": "Mobile width",
+        "options": [
+          {
+            "value": "full",
+            "label": "Full row"
+          },
+          {
+            "value": "single",
+            "label": "1 column (same as a product card)"
+          }
+        ],
+        "default": "full",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "image_picker",
+        "id": "promo_tile_1_image_desktop",
+        "label": "Desktop image",
+        "info": "Recommended: 900 x 1400 px (9:14 portrait) for 1 column, 1800 x 1400 px for 2 columns. JPG or WebP under 300 KB. Image fills the tile and crops from the center.",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "image_picker",
+        "id": "promo_tile_1_image_mobile",
+        "label": "Mobile image (optional)",
+        "info": "Recommended: 1080 x 1350 px (4:5) for Full row, or 600 x 1000 px (3:5) for 1 column. Falls back to the desktop image if empty.",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "url",
+        "id": "promo_tile_1_link",
+        "label": "Link",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_1_eyebrow",
+        "label": "Eyebrow",
+        "info": "Small uppercase line above the heading, e.g. BLACK FRIDAY SALE.",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_1_heading",
+        "label": "Heading",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_1_subheading",
+        "label": "Subheading",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_1_button_label",
+        "label": "Button label",
+        "info": "Leave empty to hide the button. The whole tile is clickable when a link is set.",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_1_content_position",
+        "label": "Text position",
+        "options": [
+          {
+            "value": "top",
+            "label": "Top"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "bottom",
+            "label": "Bottom"
+          }
+        ],
+        "default": "bottom",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_1_text_color",
+        "label": "Text color",
+        "info": "Empty uses white.",
+        "visible_if": "{{ settings.promo_tile_1_enable }}",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_1_eyebrow_color",
+        "label": "Eyebrow color",
+        "info": "Empty uses the text color.",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_1_eyebrow_size",
+        "label": "Eyebrow size (desktop)",
+        "min": 10,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 12,
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_1_mobile_eyebrow_size",
+        "label": "Eyebrow size (mobile)",
+        "min": 8,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 12,
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_1_overlay_opacity",
+        "label": "Image shading behind text",
+        "min": 0,
+        "max": 80,
+        "step": 5,
+        "unit": "%",
+        "default": 20,
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_1_button_text_color",
+        "label": "Button text color",
+        "info": "Empty button colors use the theme's primary button colors.",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_1_button_bg_color",
+        "label": "Button background color",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_1_button_hover_text_color",
+        "label": "Button hover text color",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_1_button_hover_bg_color",
+        "label": "Button hover background color",
+        "visible_if": "{{ settings.promo_tile_1_enable }}"
+      },
+      {
+        "type": "header",
+        "content": "Promo tile 2"
+      },
+      {
+        "type": "checkbox",
+        "id": "promo_tile_2_enable",
+        "label": "Show this promo tile",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_2_display_mode",
+        "label": "Show on",
+        "options": [
+          {
+            "value": "all",
+            "label": "All collections"
+          },
+          {
+            "value": "exclude",
+            "label": "All collections except…"
+          },
+          {
+            "value": "include",
+            "label": "Only selected collections"
+          }
+        ],
+        "default": "all",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "collection_list",
+        "id": "promo_tile_2_exclude_collections",
+        "label": "Collections to exclude",
+        "limit": 50,
+        "visible_if": "{{ settings.promo_tile_2_enable and settings.promo_tile_2_display_mode == 'exclude' }}"
+      },
+      {
+        "type": "collection_list",
+        "id": "promo_tile_2_include_collections",
+        "label": "Collections to show on",
+        "limit": 50,
+        "visible_if": "{{ settings.promo_tile_2_enable and settings.promo_tile_2_display_mode == 'include' }}"
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_2_position",
+        "label": "Position in grid",
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "default": 8,
+        "info": "Slot on the first page of results. 1 = before the first product. The tile is hidden on collections (or filtered results) with fewer products than this position.",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_2_desktop_span",
+        "label": "Desktop width",
+        "options": [
+          {
+            "value": "1",
+            "label": "1 column (same as a product card)"
+          },
+          {
+            "value": "2",
+            "label": "2 columns"
+          }
+        ],
+        "default": "1",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_2_mobile_layout",
+        "label": "Mobile width",
+        "options": [
+          {
+            "value": "full",
+            "label": "Full row"
+          },
+          {
+            "value": "single",
+            "label": "1 column (same as a product card)"
+          }
+        ],
+        "default": "full",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "image_picker",
+        "id": "promo_tile_2_image_desktop",
+        "label": "Desktop image",
+        "info": "Recommended: 900 x 1400 px (9:14 portrait) for 1 column, 1800 x 1400 px for 2 columns. JPG or WebP under 300 KB. Image fills the tile and crops from the center. Leave both images empty to use Promo tile 1's images.",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "image_picker",
+        "id": "promo_tile_2_image_mobile",
+        "label": "Mobile image (optional)",
+        "info": "Recommended: 1080 x 1350 px (4:5) for Full row, or 600 x 1000 px (3:5) for 1 column. Falls back to the desktop image if empty.",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "url",
+        "id": "promo_tile_2_link",
+        "label": "Link",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_2_eyebrow",
+        "label": "Eyebrow",
+        "info": "Small uppercase line above the heading, e.g. BLACK FRIDAY SALE.",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_2_heading",
+        "label": "Heading",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_2_subheading",
+        "label": "Subheading",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_2_button_label",
+        "label": "Button label",
+        "info": "Leave empty to hide the button. The whole tile is clickable when a link is set. Leave eyebrow, heading, subheading and button label all empty to use Promo tile 1's text and link.",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_2_content_position",
+        "label": "Text position",
+        "options": [
+          {
+            "value": "top",
+            "label": "Top"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "bottom",
+            "label": "Bottom"
+          }
+        ],
+        "default": "bottom",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_2_text_color",
+        "label": "Text color",
+        "info": "Empty uses Promo tile 1's color.",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_2_eyebrow_color",
+        "label": "Eyebrow color",
+        "info": "Empty uses Promo tile 1's eyebrow color, then this tile's text color.",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_2_eyebrow_size",
+        "label": "Eyebrow size (desktop)",
+        "min": 10,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 12,
+        "visible_if": "{{ settings.promo_tile_2_enable }}",
+        "info": "Uses Promo tile 1's eyebrow sizes when this tile's text is left empty."
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_2_mobile_eyebrow_size",
+        "label": "Eyebrow size (mobile)",
+        "min": 8,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 12,
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_2_overlay_opacity",
+        "label": "Image shading behind text",
+        "min": 0,
+        "max": 80,
+        "step": 5,
+        "unit": "%",
+        "default": 20,
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_2_button_text_color",
+        "label": "Button text color",
+        "info": "Empty button colors use Promo tile 1's button colors.",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_2_button_bg_color",
+        "label": "Button background color",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_2_button_hover_text_color",
+        "label": "Button hover text color",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_2_button_hover_bg_color",
+        "label": "Button hover background color",
+        "visible_if": "{{ settings.promo_tile_2_enable }}"
+      },
+      {
+        "type": "header",
+        "content": "Promo tile 3"
+      },
+      {
+        "type": "checkbox",
+        "id": "promo_tile_3_enable",
+        "label": "Show this promo tile",
+        "default": false
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_3_display_mode",
+        "label": "Show on",
+        "options": [
+          {
+            "value": "all",
+            "label": "All collections"
+          },
+          {
+            "value": "exclude",
+            "label": "All collections except…"
+          },
+          {
+            "value": "include",
+            "label": "Only selected collections"
+          }
+        ],
+        "default": "all",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "collection_list",
+        "id": "promo_tile_3_exclude_collections",
+        "label": "Collections to exclude",
+        "limit": 50,
+        "visible_if": "{{ settings.promo_tile_3_enable and settings.promo_tile_3_display_mode == 'exclude' }}"
+      },
+      {
+        "type": "collection_list",
+        "id": "promo_tile_3_include_collections",
+        "label": "Collections to show on",
+        "limit": 50,
+        "visible_if": "{{ settings.promo_tile_3_enable and settings.promo_tile_3_display_mode == 'include' }}"
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_3_position",
+        "label": "Position in grid",
+        "min": 1,
+        "max": 24,
+        "step": 1,
+        "default": 8,
+        "info": "Slot on the first page of results. 1 = before the first product. The tile is hidden on collections (or filtered results) with fewer products than this position.",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_3_desktop_span",
+        "label": "Desktop width",
+        "options": [
+          {
+            "value": "1",
+            "label": "1 column (same as a product card)"
+          },
+          {
+            "value": "2",
+            "label": "2 columns"
+          }
+        ],
+        "default": "1",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_3_mobile_layout",
+        "label": "Mobile width",
+        "options": [
+          {
+            "value": "full",
+            "label": "Full row"
+          },
+          {
+            "value": "single",
+            "label": "1 column (same as a product card)"
+          }
+        ],
+        "default": "full",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "image_picker",
+        "id": "promo_tile_3_image_desktop",
+        "label": "Desktop image",
+        "info": "Recommended: 900 x 1400 px (9:14 portrait) for 1 column, 1800 x 1400 px for 2 columns. JPG or WebP under 300 KB. Image fills the tile and crops from the center. Leave both images empty to use Promo tile 1's images.",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "image_picker",
+        "id": "promo_tile_3_image_mobile",
+        "label": "Mobile image (optional)",
+        "info": "Recommended: 1080 x 1350 px (4:5) for Full row, or 600 x 1000 px (3:5) for 1 column. Falls back to the desktop image if empty.",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "url",
+        "id": "promo_tile_3_link",
+        "label": "Link",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_3_eyebrow",
+        "label": "Eyebrow",
+        "info": "Small uppercase line above the heading, e.g. BLACK FRIDAY SALE.",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_3_heading",
+        "label": "Heading",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_3_subheading",
+        "label": "Subheading",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "text",
+        "id": "promo_tile_3_button_label",
+        "label": "Button label",
+        "info": "Leave empty to hide the button. The whole tile is clickable when a link is set. Leave eyebrow, heading, subheading and button label all empty to use Promo tile 1's text and link.",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "select",
+        "id": "promo_tile_3_content_position",
+        "label": "Text position",
+        "options": [
+          {
+            "value": "top",
+            "label": "Top"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "bottom",
+            "label": "Bottom"
+          }
+        ],
+        "default": "bottom",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_3_text_color",
+        "label": "Text color",
+        "info": "Empty uses Promo tile 1's color.",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_3_eyebrow_color",
+        "label": "Eyebrow color",
+        "info": "Empty uses Promo tile 1's eyebrow color, then this tile's text color.",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_3_eyebrow_size",
+        "label": "Eyebrow size (desktop)",
+        "min": 10,
+        "max": 24,
+        "step": 1,
+        "unit": "px",
+        "default": 12,
+        "visible_if": "{{ settings.promo_tile_3_enable }}",
+        "info": "Uses Promo tile 1's eyebrow sizes when this tile's text is left empty."
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_3_mobile_eyebrow_size",
+        "label": "Eyebrow size (mobile)",
+        "min": 8,
+        "max": 20,
+        "step": 1,
+        "unit": "px",
+        "default": 12,
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "range",
+        "id": "promo_tile_3_overlay_opacity",
+        "label": "Image shading behind text",
+        "min": 0,
+        "max": 80,
+        "step": 5,
+        "unit": "%",
+        "default": 20,
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_3_button_text_color",
+        "label": "Button text color",
+        "info": "Empty button colors use Promo tile 1's button colors.",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_3_button_bg_color",
+        "label": "Button background color",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_3_button_hover_text_color",
+        "label": "Button hover text color",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      },
+      {
+        "type": "color",
+        "id": "promo_tile_3_button_hover_bg_color",
+        "label": "Button hover background color",
+        "visible_if": "{{ settings.promo_tile_3_enable }}"
+      }
+    ]
   }
 ]

@@ -1,0 +1,209 @@
+/* Collection promo tiles. Type and button styling match the homepage hero banner. */
+
+.promo-tile {
+  position: relative;
+  overflow: hidden;
+  min-height: 20rem;
+  border: 0;
+  border-radius: var(--product-corner-radius, 0);
+}
+
+.promo-tile__inner {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: inherit;
+  color: var(--promo-tile-text);
+  text-decoration: none;
+}
+
+.promo-tile__media,
+.promo-tile__media picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.promo-tile__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform var(--animation-speed, 0.3s) var(--animation-easing, ease);
+}
+
+.promo-tile__placeholder {
+  background-color: rgb(var(--color-foreground-rgb) / 0.06);
+}
+
+a.promo-tile__inner:hover .promo-tile__image {
+  transform: scale(1.03);
+}
+
+a.promo-tile__inner:focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: -4px;
+}
+
+.promo-tile__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem;
+  background: linear-gradient(to top, rgb(0 0 0 / var(--promo-tile-overlay)), rgb(0 0 0 / 0) 70%);
+}
+
+.promo-tile__content--top {
+  justify-content: flex-start;
+  background: linear-gradient(to bottom, rgb(0 0 0 / var(--promo-tile-overlay)), rgb(0 0 0 / 0) 70%);
+}
+
+.promo-tile__content--center {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: rgb(0 0 0 / var(--promo-tile-overlay));
+}
+
+.promo-tile__content--bottom {
+  justify-content: flex-end;
+}
+
+/* Eyebrow: same as the homepage hero */
+.promo-tile__eyebrow {
+  margin: 0 0 12px;
+  color: var(--promo-tile-eyebrow, var(--promo-tile-text));
+  font-size: var(--promo-tile-eyebrow-size, 12px);
+  line-height: 1.3;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* Heading: theme H1 font, homepage hero size and weight */
+.promo-tile .promo-tile__heading.h1 {
+  margin: 0;
+  font-family: Lora, var(--font-h1--family), serif; /* homepage hero h1 uses Lora via section custom CSS */
+  font-style: var(--font-h1--style);
+  letter-spacing: var(--font-h1--letter-spacing);
+  text-transform: var(--font-h1--case);
+  color: var(--promo-tile-text);
+  font-size: clamp(28px, 2.8vw, 40px);
+  line-height: 1.05;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.promo-tile--span-2 .promo-tile__heading.h1 {
+  font-size: 40px;
+}
+
+.promo-tile__subheading {
+  margin: 16px 0 0;
+  color: var(--promo-tile-text);
+  font-size: 16px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Button: homepage hero CTA, square corners */
+.promo-tile__button {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 13px 24px;
+  color: var(--promo-cta-text, var(--color-primary-button-text));
+  background-color: var(--promo-cta-bg, var(--color-primary-button-background));
+  border: 1px solid var(--promo-cta-bg, var(--color-primary-button-border));
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: none;
+  pointer-events: none;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+a.promo-tile__inner:hover .promo-tile__button,
+a.promo-tile__inner:focus-visible .promo-tile__button {
+  color: var(--promo-cta-hover-text, var(--color-primary-button-hover-text));
+  background-color: var(--promo-cta-hover-bg, var(--color-primary-button-hover-background));
+  border-color: var(--promo-cta-hover-bg, var(--color-primary-button-hover-border));
+}
+
+/* Desktop: 1 or 2 columns, fills the height of the product row */
+@media screen and (min-width: 750px) {
+  .promo-tile--span-2 {
+    grid-column: span 2;
+  }
+}
+
+/* Mobile: full row uses the image's own shape; 1 column fills the product row */
+@media screen and (max-width: 749px) {
+  .promo-tile {
+    min-height: 16rem;
+  }
+
+  .promo-tile--mobile-full,
+  [product-grid-view='mobile-single'] .promo-tile {
+    grid-column: 1 / -1;
+    min-height: 0;
+  }
+
+  .promo-tile--mobile-full .promo-tile__media,
+  .promo-tile--mobile-full .promo-tile__media picture,
+  [product-grid-view='mobile-single'] .promo-tile__media,
+  [product-grid-view='mobile-single'] .promo-tile__media picture {
+    position: static;
+  }
+
+  .promo-tile--mobile-full .promo-tile__image,
+  [product-grid-view='mobile-single'] .promo-tile__image {
+    height: auto;
+  }
+
+  .promo-tile__content {
+    padding: 1.5rem;
+  }
+
+  .promo-tile__eyebrow {
+    font-size: var(--promo-tile-eyebrow-size-mobile, 12px);
+  }
+
+  .promo-tile .promo-tile__heading.h1,
+  .promo-tile--span-2 .promo-tile__heading.h1 {
+    font-size: 32px;
+  }
+
+  /* Half-width tile: scale type down so it fits a product-card slot */
+  .promo-tile--mobile-single:not([product-grid-view='mobile-single'] *) .promo-tile__content {
+    padding: 1rem;
+  }
+
+  .promo-tile--mobile-single:not([product-grid-view='mobile-single'] *) .promo-tile__eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .promo-tile--mobile-single:not([product-grid-view='mobile-single'] *) .promo-tile__heading.h1 {
+    font-size: 22px;
+  }
+
+  .promo-tile--mobile-single:not([product-grid-view='mobile-single'] *) .promo-tile__subheading {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  .promo-tile--mobile-single:not([product-grid-view='mobile-single'] *) .promo-tile__button {
+    margin-top: 12px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+}
+
+/* Hide in the zoomed-out grid view */
+[product-grid-view='zoom-out'] .promo-tile {
+  display: none;
+}
